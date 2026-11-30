@@ -752,32 +752,32 @@ export function LiveClassPage() {
             </div>
 
             {/* Video Stage Viewport */}
-            <div className="relative bg-gradient-to-b from-slate-950 via-[#0B1224] to-slate-950 pb-20 sm:pb-24">
+            <div className="relative bg-gradient-to-b from-slate-50 via-white to-indigo-50/55 pb-20 dark:from-slate-950 dark:via-[#0B1224] dark:to-slate-950 sm:pb-24">
               {!activeSession ? (
                 <div className="flex flex-col items-center justify-center px-6 py-12 text-center sm:py-14">
                   <BandiMascot pose="sleepy" size="md" />
-                  <h2 className="font-display mt-3 text-lg font-bold text-slate-100">
+                  <h2 className="font-display mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">
                     Classroom Stream Offline
                   </h2>
 
                   {/* Offline Countdown Card: "starts in HH:MM:SS" */}
                   {nextClassCountdown ? (
-                    <div className="mt-4 inline-flex flex-col items-center rounded-2xl border border-orange-400/30 bg-slate-900/80 px-6 py-4 shadow-[0_0_32px_-8px_rgba(255,106,43,0.4)]">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-300">
+                    <div className="mt-4 inline-flex flex-col items-center rounded-2xl border border-orange-300/60 bg-white/85 px-6 py-4 shadow-[0_14px_34px_-12px_rgba(234,88,12,0.18)] backdrop-blur-xl dark:border-orange-400/30 dark:bg-slate-900/80 dark:shadow-[0_0_32px_-8px_rgba(255,106,43,0.4)]">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-300">
                         <Clock className="h-3.5 w-3.5" />
                         <span>
                           Next class ({nextClassCountdown.slot.day_of_week} · {nextClassCountdown.slot.start_time}) starts in
                         </span>
                       </span>
-                      <p className="mt-1.5 font-mono text-3xl font-extrabold tracking-widest text-white tabular-nums sm:text-4xl">
+                      <p className="mt-1.5 font-mono text-3xl font-extrabold tracking-widest text-slate-900 tabular-nums dark:text-white sm:text-4xl">
                         {nextClassCountdown.hms}
                       </p>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                         {nextClassCountdown.slot.topic_label} · Room {nextClassCountdown.slot.room_no}
                       </p>
                     </div>
                   ) : (
-                    <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">
+                    <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                       {isTeacher
                         ? 'Start a live session to embed a dedicated Jitsi Meet room for this section with automatic roll-call and real-time 3D desk presence.'
                         : 'Your instructor has not opened a live class right now. Check the Safe Skip-Buffer Calculator or approved post-class notes below.'}
@@ -798,13 +798,13 @@ export function LiveClassPage() {
                 </div>
               ) : !joinedJitsi ? (
                 <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-500/15 shadow-[0_0_28px_-4px_rgba(16,185,129,0.5)]">
-                    <Radio className="h-7 w-7 text-emerald-400" />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/12 shadow-[0_8px_24px_-4px_rgba(16,185,129,0.28)] dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:shadow-[0_0_28px_-4px_rgba(16,185,129,0.5)]">
+                    <Radio className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
                   </div>
-                  <h2 className="font-display mt-3.5 text-lg font-bold text-slate-50">
+                  <h2 className="font-display mt-3.5 text-lg font-bold text-slate-900 dark:text-slate-50">
                     {classroom.course_code} Live Lecture Ready
                   </h2>
-                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-300">
+                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     {activeSession.is_locked && !isTeacher
                       ? 'Attendance roll-call is currently locked by the instructor, but you can still join the Jitsi stream.'
                       : 'Joining automatically logs your attendance in attendance_logs and waves your avatar at your 3D desk.'}
@@ -834,16 +834,16 @@ export function LiveClassPage() {
                 </div>
               ) : jitsiPausedForBandwidth ? (
                 <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-                  <WifiOff className="h-9 w-9 text-amber-400" />
-                  <p className="font-display mt-2.5 text-sm font-bold text-slate-100">
+                  <WifiOff className="h-9 w-9 text-amber-500 dark:text-amber-400" />
+                  <p className="font-display mt-2.5 text-sm font-bold text-slate-900 dark:text-slate-100">
                     Video Embed Paused for Low-Bandwidth Mode
                   </p>
-                  <p className="mt-1 max-w-sm text-xs text-slate-400">
+                  <p className="mt-1 max-w-sm text-xs text-slate-600 dark:text-slate-400">
                     Your attendance stays logged. Tap Camera in the control dock below to resume live audio/video.
                   </p>
                 </div>
               ) : (
-                <div className="relative h-[400px] w-full sm:h-[460px]">
+                <div className="relative h-[400px] w-full bg-slate-950 sm:h-[460px]">
                   <iframe
                     title={`${classroom.course_code} Jitsi Live Class`}
                     src={jitsiEmbedUrl}
@@ -855,7 +855,7 @@ export function LiveClassPage() {
 
               {/* Floating Bottom Glass Control Dock (Mic, Camera, Share, Confused, Low-Data) */}
               <div className="pointer-events-none absolute inset-x-3 bottom-3.5 z-20 flex justify-center">
-                <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-slate-950/85 px-2.5 py-2 shadow-2xl backdrop-blur-md">
+                <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white/88 px-2.5 py-2 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18)] backdrop-blur-xl dark:border-white/15 dark:bg-slate-950/85 dark:shadow-2xl">
                   <button
                     type="button"
                     aria-pressed={!micMuted}
@@ -871,11 +871,11 @@ export function LiveClassPage() {
                     }}
                     className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors ${
                       micMuted
-                        ? 'bg-white/8 text-slate-200 hover:bg-white/14'
-                        : 'bg-emerald-500/25 text-emerald-200 hover:bg-emerald-500/35'
+                        ? 'bg-slate-100/90 text-slate-700 hover:bg-slate-200/85 dark:bg-white/8 dark:text-slate-200 dark:hover:bg-white/14'
+                        : 'bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:bg-emerald-500/25 dark:text-emerald-200 dark:hover:bg-emerald-500/35'
                     }`}
                   >
-                    {micMuted ? <MicOff className="h-3.5 w-3.5 text-rose-400" /> : <Mic className="h-3.5 w-3.5 text-emerald-300" />}
+                    {micMuted ? <MicOff className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400" /> : <Mic className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />}
                     <span>{micMuted ? 'Mic Off' : 'Mic On'}</span>
                   </button>
 
@@ -894,14 +894,14 @@ export function LiveClassPage() {
                     }}
                     className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors ${
                       jitsiPausedForBandwidth
-                        ? 'bg-amber-500/20 text-amber-200 hover:bg-amber-500/30'
-                        : 'bg-white/8 text-slate-200 hover:bg-white/14'
+                        ? 'bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:bg-amber-500/20 dark:text-amber-200 dark:hover:bg-amber-500/30'
+                        : 'bg-slate-100/90 text-slate-700 hover:bg-slate-200/85 dark:bg-white/8 dark:text-slate-200 dark:hover:bg-white/14'
                     }`}
                   >
                     {jitsiPausedForBandwidth ? (
-                      <VideoOff className="h-3.5 w-3.5 text-amber-300" />
+                      <VideoOff className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
                     ) : (
-                      <Video className="h-3.5 w-3.5 text-cyan-300" />
+                      <Video className="h-3.5 w-3.5 text-sky-600 dark:text-cyan-300" />
                     )}
                     <span>{jitsiPausedForBandwidth ? 'Resume Cam' : 'Camera'}</span>
                   </button>
@@ -909,9 +909,9 @@ export function LiveClassPage() {
                   <button
                     type="button"
                     onClick={() => void handleCopyRoomShare()}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white/8 px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/14"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-slate-100/90 px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200/85 dark:bg-white/8 dark:text-slate-200 dark:hover:bg-white/14"
                   >
-                    <Share2 className="h-3.5 w-3.5 text-sky-300" />
+                    <Share2 className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
                     <span>Share</span>
                   </button>
 
@@ -922,23 +922,23 @@ export function LiveClassPage() {
                       onClick={() => void handleToggleConfused()}
                       className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-colors disabled:opacity-45 ${
                         amIConfused
-                          ? 'bg-amber-500/30 text-amber-200 ring-1 ring-amber-400/60'
-                          : 'bg-white/8 text-slate-100 hover:bg-amber-500/20'
+                          ? 'bg-amber-500/20 text-amber-800 ring-1 ring-amber-500/50 dark:bg-amber-500/30 dark:text-amber-200 dark:ring-amber-400/60'
+                          : 'bg-slate-100/90 text-slate-800 hover:bg-amber-500/15 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-amber-500/20'
                       }`}
                     >
                       {togglingConfused ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-600 dark:text-amber-300" />
                       ) : (
-                        <HelpCircle className="h-3.5 w-3.5 text-amber-400" />
+                        <HelpCircle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                       )}
                       <span>{amIConfused ? 'Confused (Undo)' : 'Confused'}</span>
                     </button>
                   ) : (
                     <div
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-amber-500/15 px-3 text-xs font-semibold text-amber-200 tabular-nums"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-amber-500/15 px-3 text-xs font-semibold text-amber-800 tabular-nums dark:text-amber-200"
                       title="Private instructor confusion signal counter"
                     >
-                      <HelpCircle className="h-3.5 w-3.5 text-amber-400" />
+                      <HelpCircle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                       <span>Confused: {activeSession?.confusion_count ?? 0}</span>
                     </div>
                   )}
@@ -949,8 +949,8 @@ export function LiveClassPage() {
                     onClick={handleToggleLowData}
                     className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors ${
                       capabilities.isLowDataMode
-                        ? 'bg-amber-500/25 text-amber-200 ring-1 ring-amber-400/50'
-                        : 'bg-white/8 text-slate-200 hover:bg-white/14'
+                        ? 'bg-amber-500/20 text-amber-800 ring-1 ring-amber-500/45 dark:bg-amber-500/25 dark:text-amber-200 dark:ring-amber-400/50'
+                        : 'bg-slate-100/90 text-slate-700 hover:bg-slate-200/85 dark:bg-white/8 dark:text-slate-200 dark:hover:bg-white/14'
                     }`}
                   >
                     <WifiOff className="h-3.5 w-3.5" />

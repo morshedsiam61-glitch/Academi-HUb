@@ -110,8 +110,8 @@
   background: var(--bg-glass);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card), var(--glass-inner-glow);
-  backdrop-filter: blur(var(--blur-glass));
-  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(185%);
   transition:
     border-color var(--duration-base) var(--ease-expo),
     box-shadow var(--duration-base) var(--ease-expo),
@@ -122,8 +122,8 @@
 @media (max-width: 767px) {
   .glass-panel {
     background: var(--bg-glass-solid);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px) saturate(150%);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
   }
 }
 
@@ -143,7 +143,7 @@
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 /* Solid translucent panel for overlays directly over WebGL canvases (zero backdrop-filter stall) */
@@ -151,13 +151,13 @@
   position: relative;
   background: var(--bg-glass-solid);
   border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-card), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-card), var(--glass-inner-glow);
 }
 
 .surface-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), var(--glass-inner-glow);
 }
 
 /* Role glow helpers (ambient glow rather than flat heavy fill) */

@@ -202,45 +202,45 @@ export function FloatingWorld2D({
       {isLanding && !isLowData && (
         <>
           <div
-            className={`absolute left-[4%] top-[16%] hidden h-32 w-52 rounded-2xl border border-white/15 bg-violet-500/10 p-4 shadow-2xl backdrop-blur-md lg:block ${
+            className={`absolute left-[4%] top-[16%] hidden h-32 w-52 rounded-2xl border border-white/90 bg-white/70 p-4 shadow-[0_16px_36px_-14px_rgba(30,41,59,0.14)] backdrop-blur-xl dark:border-white/15 dark:bg-violet-500/10 dark:shadow-2xl lg:block ${
               prefersReducedMotion ? '' : 'fw-bob-mid'
             }`}
             style={
               {
-                opacity: 0.42,
+                opacity: 0.56,
                 '--fw-dur': '11s',
                 transform: 'translate3d(calc(var(--fw-mx) * -14px), calc(var(--fw-my) * -10px), 0) rotate(-6deg)',
               } as React.CSSProperties
             }
           >
-            <div className="h-2.5 w-16 rounded-full bg-violet-400/60" />
-            <div className="mt-3 h-2 w-36 rounded-full bg-white/25" />
-            <div className="mt-2 h-2 w-28 rounded-full bg-white/15" />
+            <div className="h-2.5 w-16 rounded-full bg-indigo-500/55 dark:bg-violet-400/60" />
+            <div className="mt-3 h-2 w-36 rounded-full bg-slate-400/35 dark:bg-white/25" />
+            <div className="mt-2 h-2 w-28 rounded-full bg-slate-300/40 dark:bg-white/15" />
             <div className="mt-4 flex gap-2">
-              <div className="h-6 w-12 rounded-lg bg-cyan-400/25" />
-              <div className="h-6 w-16 rounded-lg bg-orange-400/25" />
+              <div className="h-6 w-12 rounded-lg bg-sky-500/20 dark:bg-cyan-400/25" />
+              <div className="h-6 w-16 rounded-lg bg-orange-500/20 dark:bg-orange-400/25" />
             </div>
           </div>
 
           <div
-            className={`absolute right-[5%] top-[54%] hidden h-32 w-52 rounded-2xl border border-white/15 bg-cyan-500/10 p-4 shadow-2xl backdrop-blur-md lg:block ${
+            className={`absolute right-[5%] top-[54%] hidden h-32 w-52 rounded-2xl border border-white/90 bg-white/70 p-4 shadow-[0_16px_36px_-14px_rgba(30,41,59,0.14)] backdrop-blur-xl dark:border-white/15 dark:bg-cyan-500/10 dark:shadow-2xl lg:block ${
               prefersReducedMotion ? '' : 'fw-bob-near'
             }`}
             style={
               {
-                opacity: 0.42,
+                opacity: 0.56,
                 '--fw-dur': '9.5s',
                 '--fw-delay': '-3s',
                 transform: 'translate3d(calc(var(--fw-mx) * 16px), calc(var(--fw-my) * 12px), 0) rotate(5deg)',
               } as React.CSSProperties
             }
           >
-            <div className="h-2.5 w-20 rounded-full bg-cyan-400/60" />
+            <div className="h-2.5 w-20 rounded-full bg-sky-500/55 dark:bg-cyan-400/60" />
             <div className="mt-3 flex items-end gap-1.5">
-              <div className="h-6 w-4 rounded-t bg-emerald-400/50" />
-              <div className="h-10 w-4 rounded-t bg-cyan-400/50" />
-              <div className="h-12 w-4 rounded-t bg-orange-400/60" />
-              <div className="h-8 w-4 rounded-t bg-violet-400/50" />
+              <div className="h-6 w-4 rounded-t bg-emerald-500/45 dark:bg-emerald-400/50" />
+              <div className="h-10 w-4 rounded-t bg-sky-500/45 dark:bg-cyan-400/50" />
+              <div className="h-12 w-4 rounded-t bg-orange-500/50 dark:bg-orange-400/60" />
+              <div className="h-8 w-4 rounded-t bg-indigo-500/45 dark:bg-violet-400/50" />
             </div>
           </div>
 

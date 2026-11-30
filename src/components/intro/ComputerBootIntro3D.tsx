@@ -6,6 +6,8 @@ import { useRegisterHeavyWebGLStage } from '../../utils/webglStageManager';
 import { SceneDisposer } from '../three/SceneDisposer';
 
 interface ComputerBootIntro3DProps {
+  /** Active visual theme ('light' frosted white glass studio or 'dark' navy studio) */
+  theme?: 'dark' | 'light';
   /** Shared mutable ref holding real asset-loading progress (0-100) */
   progressRef: React.MutableRefObject<number>;
   /** Shared mutable ref updated with elapsed seconds (0-5.0) so DOM flash/fade stays in sync */
@@ -71,11 +73,18 @@ function drawBootScreenCanvas(
   h: number,
   progress: number,
   bootAlpha: number,
+  isDark: boolean,
 ) {
   const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, '#070B14');
-  bg.addColorStop(0.55, '#0E1730');
-  bg.addColorStop(1, '#091122');
+  if (isDark) {
+    bg.addColorStop(0, '#070B14');
+    bg.addColorStop(0.55, '#0E1730');
+    bg.addColorStop(1, '#091122');
+  } else {
+    bg.addColorStop(0, '#FFFFFF');
+    bg.addColorStop(0.52, '#F4F7FE');
+    bg.addColorStop(1, '#EEF2FC');
+  }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -84,10 +93,16 @@ function drawBootScreenCanvas(
   ctx.globalAlpha = bootAlpha;
 
   // Soft studio glow behind emblem
-  const glow = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.42, w * 0.38);
-  glow.addColorStop(0, 'rgba(139, 92, 246, 0.38)');
-  glow.addColorStop(0.55, 'rgba(34, 211, 238, 0.16)');
-  glow.addColorStop(1, 'rgba(7, 11, 20, 0)');
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.42, w * 0.4);
+  if (isDark) {
+    glow.addColorStop(0, 'rgba(139, 92, 246, 0.38)');
+    glow.addColorStop(0.55, 'rgba(34, 211, 238, 0.16)');
+    glow.addColorStop(1, 'rgba(7, 11, 20, 0)');
+  } else {
+    glow.addColorStop(0, 'rgba(99, 102, 241, 0.22)');
+    glow.addColorStop(0.55, 'rgba(14, 165, 233, 0.14)');
+    glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  }
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
@@ -105,24 +120,24 @@ function drawBootScreenCanvas(
     else ctx.lineTo(px, py);
   }
   ctx.closePath();
-  ctx.fillStyle = 'rgba(139, 92, 246, 0.22)';
+  ctx.fillStyle = isDark ? 'rgba(139, 92, 246, 0.22)' : 'rgba(79, 70, 229, 0.12)';
   ctx.fill();
   ctx.lineWidth = 3.5;
   const strokeGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-  strokeGrad.addColorStop(0, '#8B5CF6');
-  strokeGrad.addColorStop(0.55, '#22D3EE');
-  strokeGrad.addColorStop(1, '#FF6A2B');
+  strokeGrad.addColorStop(0, isDark ? '#8B5CF6' : '#4F46E5');
+  strokeGrad.addColorStop(0.55, isDark ? '#22D3EE' : '#0284C7');
+  strokeGrad.addColorStop(1, '#EA580C');
   ctx.strokeStyle = strokeGrad;
   ctx.stroke();
 
   // Warm orange core dot
   ctx.beginPath();
   ctx.arc(cx, cy, 9.5, 0, Math.PI * 2);
-  ctx.fillStyle = '#FF6A2B';
+  ctx.fillStyle = isDark ? '#FF6A2B' : '#EA580C';
   ctx.fill();
 
   // "Academic Hub" wordmark
-  ctx.fillStyle = '#F4F7FC';
+  ctx.fillStyle = isDark ? '#F4F7FC' : '#0F172A';
   ctx.font = '700 46px "Sora", system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -134,27 +149,27 @@ function drawBootScreenCanvas(
   const barX = (w - barW) / 2;
   const barY = h * 0.65;
 
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+  ctx.fillStyle = isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(15, 23, 42, 0.09)';
   drawRoundedRectPath(ctx, barX, barY, barW, barH, 4.5);
   ctx.fill();
 
   const fillW = Math.max(10, barW * clamp01(progress / 100));
   const barGrad = ctx.createLinearGradient(barX, barY, barX + barW, barY);
-  barGrad.addColorStop(0, '#8B5CF6');
-  barGrad.addColorStop(0.6, '#22D3EE');
-  barGrad.addColorStop(1, '#FF6A2B');
+  barGrad.addColorStop(0, isDark ? '#8B5CF6' : '#4F46E5');
+  barGrad.addColorStop(0.6, isDark ? '#22D3EE' : '#0284C7');
+  barGrad.addColorStop(1, '#EA580C');
   ctx.fillStyle = barGrad;
   drawRoundedRectPath(ctx, barX, barY, fillW, barH, 4.5);
   ctx.fill();
 
   // Mono "loading 00%" counter
   const pctStr = String(Math.round(progress)).padStart(2, '0');
-  ctx.fillStyle = '#22D3EE';
+  ctx.fillStyle = isDark ? '#22D3EE' : '#4F46E5';
   ctx.font = '600 24px "JetBrains Mono", monospace';
   ctx.fillText(`loading ${pctStr}%`, cx, h * 0.745);
 
   // Sub-line "// opening your classroom"
-  ctx.fillStyle = '#CBD5E1';
+  ctx.fillStyle = isDark ? '#CBD5E1' : '#475569';
   ctx.font = '500 18px "JetBrains Mono", monospace';
   ctx.fillText('// opening your classroom', cx, h * 0.825);
 
@@ -351,18 +366,21 @@ function DeskProps() {
 }
 
 function LaptopBootScene({
+  theme = 'light',
   progressRef,
   elapsedRef,
   onSceneReady,
   onScreenPowerOn,
   onComplete,
 }: {
+  theme?: 'dark' | 'light';
   progressRef: React.MutableRefObject<number>;
   elapsedRef: React.MutableRefObject<number>;
   onSceneReady?: () => void;
   onScreenPowerOn?: () => void;
   onComplete: () => void;
 }) {
+  const isDark = theme === 'dark';
   const { camera } = useThree();
   const lidPivotRef = useRef<THREE.Group>(null);
   const screenLightRef = useRef<THREE.PointLight>(null);
@@ -386,11 +404,11 @@ function LaptopBootScene({
     texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
     if (ctx) {
-      drawBootScreenCanvas(ctx, canvas.width, canvas.height, 0, 0);
+      drawBootScreenCanvas(ctx, canvas.width, canvas.height, 0, 0, isDark);
       texture.needsUpdate = true;
     }
     return { screenCanvas: canvas, screenCtx: ctx, screenTexture: texture };
-  }, []);
+  }, [isDark]);
 
   // Dispose texture cleanly on unmount (R3F manages the WebGLRenderer disposal automatically)
   useEffect(() => {
@@ -451,6 +469,7 @@ function LaptopBootScene({
         screenCanvas.height,
         roundedPct,
         screenPower,
+        isDark,
       );
       screenTexture.needsUpdate = true;
     }
@@ -492,51 +511,59 @@ function LaptopBootScene({
 
   return (
     <>
-      <color attach="background" args={['#070B14']} />
-      <fog attach="fog" args={['#070B14', 5.0, 12.5]} />
+      <color attach="background" args={[isDark ? '#070B14' : '#EEF2FA']} />
+      <fog attach="fog" args={[isDark ? '#070B14' : '#EEF2FA', 5.2, 13.0]} />
 
-      {/* Studio Lighting: warm key, electric cyan rim, soft ambient */}
-      <ambientLight intensity={0.58} color="#CBD5E1" />
-      <directionalLight position={[3.2, 4.8, 3.0]} intensity={1.55} color="#FFE4C4" />
-      <directionalLight position={[-3.4, 2.6, -2.2]} intensity={1.25} color="#22D3EE" />
-      <pointLight position={[-2.0, 1.6, 2.0]} intensity={0.85} color="#8B5CF6" distance={9} />
+      {/* Studio Lighting: daylight pearl studio in light mode, navy rim studio in dark mode */}
+      <ambientLight intensity={isDark ? 0.58 : 1.05} color={isDark ? '#CBD5E1' : '#FFFFFF'} />
+      <directionalLight position={[3.2, 4.8, 3.0]} intensity={isDark ? 1.55 : 1.65} color={isDark ? '#FFE4C4' : '#FFF8EE'} />
+      <directionalLight position={[-3.4, 2.6, -2.2]} intensity={isDark ? 1.25 : 0.95} color={isDark ? '#22D3EE' : '#38BDF8'} />
+      <pointLight position={[-2.0, 1.6, 2.0]} intensity={isDark ? 0.85 : 0.7} color={isDark ? '#8B5CF6' : '#818CF8'} distance={9} />
 
       {/* Faint volumetric spotlight cone over the laptop */}
       <mesh position={[0, 2.2, -0.15]}>
         <coneGeometry args={[2.1, 4.6, 24, 1, true]} />
         <meshBasicMaterial
-          color="#8B5CF6"
+          color={isDark ? '#8B5CF6' : '#818CF8'}
           transparent
-          opacity={0.055}
+          opacity={isDark ? 0.055 : 0.045}
           side={THREE.DoubleSide}
           depthWrite={false}
           blending={THREE.AdditiveBlending}
         />
       </mesh>
 
-      {/* Dark Studio Desk Surface */}
+      {/* Studio Desk Surface */}
       <mesh position={[0, -0.05, 0]} receiveShadow>
         <boxGeometry args={[12, 0.1, 7]} />
-        <meshStandardMaterial color="#0C1428" roughness={0.44} metalness={0.24} />
+        <meshStandardMaterial
+          color={isDark ? '#0C1428' : '#F8FAFC'}
+          roughness={isDark ? 0.44 : 0.28}
+          metalness={isDark ? 0.24 : 0.08}
+        />
       </mesh>
 
       {/* Low-Poly Laptop Assembly */}
       <group position={[0, 0, 0.05]}>
-        {/* Metallic Base Chassis */}
+        {/* Metallic Base Chassis (Brushed Silver Aluminum in light mode, Midnight Navy in dark) */}
         <RoundedBox args={[2.06, 0.075, 1.38]} radius={0.03} smoothness={3} position={[0, 0.038, 0]}>
-          <meshStandardMaterial color="#243356" roughness={0.28} metalness={0.62} />
+          <meshStandardMaterial
+            color={isDark ? '#243356' : '#E2E8F0'}
+            roughness={isDark ? 0.28 : 0.22}
+            metalness={isDark ? 0.62 : 0.52}
+          />
         </RoundedBox>
 
         {/* Subtle luminous front lip accent so closed silhouette pops */}
         <mesh position={[0, 0.04, 0.692]}>
           <boxGeometry args={[0.38, 0.014, 0.01]} />
-          <meshBasicMaterial color="#22D3EE" />
+          <meshBasicMaterial color={isDark ? '#22D3EE' : '#4F46E5'} />
         </mesh>
 
         {/* Recessed Keyboard Well */}
         <mesh position={[0, 0.077, -0.12]}>
           <boxGeometry args={[1.76, 0.008, 0.68]} />
-          <meshStandardMaterial color="#090F1E" roughness={0.7} />
+          <meshStandardMaterial color={isDark ? '#090F1E' : '#CBD5E1'} roughness={0.7} />
         </mesh>
 
         {/* Instanced Keyboard Keys */}
@@ -547,7 +574,11 @@ function LaptopBootScene({
         {/* Glass Trackpad */}
         <mesh position={[0, 0.078, 0.41]}>
           <boxGeometry args={[0.64, 0.006, 0.36]} />
-          <meshStandardMaterial color="#26375E" roughness={0.18} metalness={0.45} />
+          <meshStandardMaterial
+            color={isDark ? '#26375E' : '#F1F5F9'}
+            roughness={0.14}
+            metalness={0.32}
+          />
         </mesh>
 
         {/* Dynamic screen glow light spilling across keyboard & desk */}
@@ -556,36 +587,44 @@ function LaptopBootScene({
           position={[0, 0.65, -0.12]}
           intensity={0}
           distance={4.0}
-          color="#67E8F9"
+          color={isDark ? '#67E8F9' : '#818CF8'}
         />
 
         {/* Hinged Lid Pivot at Rear Edge */}
         <group ref={lidPivotRef} position={[0, 0.072, -0.66]} rotation={[Math.PI * 0.495, 0, 0]}>
           {/* Outer Metallic Lid */}
           <RoundedBox args={[2.04, 1.28, 0.05]} radius={0.025} smoothness={3} position={[0, 0.64, 0]}>
-            <meshStandardMaterial color="#293A61" roughness={0.26} metalness={0.66} />
+            <meshStandardMaterial
+              color={isDark ? '#293A61' : '#E8EEF7'}
+              roughness={isDark ? 0.26 : 0.2}
+              metalness={isDark ? 0.66 : 0.48}
+            />
           </RoundedBox>
 
           {/* Small Glowing Logo on Outer Lid (clearly visible while closed & lifting) */}
           <group position={[0, 0.64, -0.028]} rotation={[0, Math.PI, 0]}>
             <mesh>
               <circleGeometry args={[0.16, 6]} />
-              <meshBasicMaterial color="#8B5CF6" />
+              <meshBasicMaterial color={isDark ? '#8B5CF6' : '#4F46E5'} />
             </mesh>
             <mesh position={[0, 0, 0.004]}>
               <circleGeometry args={[0.12, 6]} />
-              <meshBasicMaterial color="#151E36" />
+              <meshBasicMaterial color={isDark ? '#151E36' : '#FFFFFF'} />
             </mesh>
             <mesh position={[0, 0, 0.008]}>
               <circleGeometry args={[0.055, 16]} />
-              <meshBasicMaterial color="#FF6A2B" />
+              <meshBasicMaterial color={isDark ? '#FF6A2B' : '#0284C7'} />
             </mesh>
           </group>
 
-          {/* Inner Dark Screen Bezel */}
+          {/* Inner Screen Bezel */}
           <mesh position={[0, 0.64, 0.026]}>
             <planeGeometry args={[1.94, 1.18]} />
-            <meshStandardMaterial color="#050811" roughness={0.2} metalness={0.1} />
+            <meshStandardMaterial
+              color={isDark ? '#050811' : '#1E293B'}
+              roughness={0.18}
+              metalness={0.12}
+            />
           </mesh>
 
           {/* Live Dynamic Boot Screen Display */}
@@ -610,6 +649,7 @@ function LaptopBootScene({
 }
 
 export default function ComputerBootIntro3D({
+  theme = 'light',
   progressRef,
   elapsedRef,
   onSceneReady,
@@ -648,6 +688,7 @@ export default function ComputerBootIntro3D({
     >
       <SceneDisposer />
       <LaptopBootScene
+        theme={theme}
         progressRef={progressRef}
         elapsedRef={elapsedRef}
         onSceneReady={onSceneReady}

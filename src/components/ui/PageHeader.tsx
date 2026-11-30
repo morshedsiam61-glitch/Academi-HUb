@@ -42,92 +42,92 @@ const ACCENT_THEMES: Record<
   }
 > = {
   live_class: {
-    border: 'rgba(251, 113, 133, 0.34)',
-    labelText: 'text-orange-600 dark:text-orange-400',
-    accentGradient: 'from-rose-400 via-orange-400 to-amber-300',
+    border: 'rgba(244, 63, 94, 0.24)',
+    labelText: 'text-rose-700 dark:text-orange-400',
+    accentGradient: 'from-rose-600 via-orange-600 to-amber-600 dark:from-rose-400 dark:via-orange-400 dark:to-amber-300',
     darkBg:
       'linear-gradient(112deg, rgba(244,63,94,0.16) 0%, rgba(255,106,43,0.12) 48%, rgba(12,19,36,0.72) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(254,226,226,0.75) 0%, rgba(255,237,213,0.72) 50%, rgba(255,255,255,0.9) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(255,106,43,0.34), rgba(244,63,94,0.14) 55%, transparent 72%)',
-    tick: 'rgba(255, 106, 43, 0.5)',
+      'linear-gradient(112deg, rgba(255,255,255,0.88) 0%, rgba(255,241,242,0.76) 52%, rgba(255,247,237,0.82) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(244,63,94,0.22), rgba(255,106,43,0.12) 55%, transparent 72%)',
+    tick: 'rgba(244, 63, 94, 0.42)',
   },
   coursework: {
-    border: 'rgba(245, 158, 11, 0.36)',
+    border: 'rgba(217, 119, 6, 0.25)',
     labelText: 'text-amber-700 dark:text-amber-400',
-    accentGradient: 'from-amber-400 via-orange-400 to-yellow-300',
+    accentGradient: 'from-amber-600 via-orange-600 to-amber-700 dark:from-amber-400 dark:via-orange-400 dark:to-yellow-300',
     darkBg:
       'linear-gradient(112deg, rgba(245,158,11,0.16) 0%, rgba(251,191,36,0.09) 48%, rgba(12,19,36,0.72) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(254,243,199,0.78) 0%, rgba(255,247,237,0.72) 50%, rgba(255,255,255,0.92) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(245,158,11,0.32), rgba(251,191,36,0.12) 55%, transparent 72%)',
-    tick: 'rgba(245, 158, 11, 0.5)',
+      'linear-gradient(112deg, rgba(255,255,255,0.88) 0%, rgba(255,251,235,0.82) 52%, rgba(255,247,237,0.8) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(245,158,11,0.22), rgba(251,191,36,0.12) 55%, transparent 72%)',
+    tick: 'rgba(217, 119, 6, 0.42)',
   },
   notices: {
-    border: 'rgba(255, 106, 43, 0.36)',
+    border: 'rgba(234, 88, 12, 0.25)',
     labelText: 'text-orange-700 dark:text-orange-400',
-    accentGradient: 'from-orange-400 via-amber-300 to-rose-400',
+    accentGradient: 'from-orange-600 via-rose-600 to-amber-600 dark:from-orange-400 dark:via-amber-300 dark:to-rose-400',
     darkBg:
       'linear-gradient(112deg, rgba(255,106,43,0.17) 0%, rgba(245,158,11,0.1) 48%, rgba(12,19,36,0.72) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(255,237,213,0.82) 0%, rgba(254,243,199,0.68) 52%, rgba(255,255,255,0.92) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(255,106,43,0.34), rgba(245,158,11,0.12) 55%, transparent 72%)',
-    tick: 'rgba(255, 106, 43, 0.5)',
+      'linear-gradient(112deg, rgba(255,255,255,0.88) 0%, rgba(255,247,237,0.82) 52%, rgba(254,243,199,0.68) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(234,88,12,0.22), rgba(245,158,11,0.12) 55%, transparent 72%)',
+    tick: 'rgba(234, 88, 12, 0.42)',
   },
   files: {
-    border: 'rgba(34, 211, 238, 0.36)',
-    labelText: 'text-cyan-700 dark:text-cyan-400',
-    accentGradient: 'from-cyan-400 via-sky-300 to-violet-300',
+    border: 'rgba(2, 132, 199, 0.25)',
+    labelText: 'text-sky-700 dark:text-cyan-400',
+    accentGradient: 'from-sky-600 via-cyan-600 to-indigo-600 dark:from-cyan-400 dark:via-sky-300 dark:to-violet-300',
     darkBg:
       'linear-gradient(112deg, rgba(34,211,238,0.16) 0%, rgba(56,189,248,0.09) 48%, rgba(12,19,36,0.72) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(207,250,254,0.78) 0%, rgba(224,242,254,0.7) 50%, rgba(255,255,255,0.92) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(34,211,238,0.34), rgba(56,189,248,0.14) 55%, transparent 72%)',
-    tick: 'rgba(34, 211, 238, 0.5)',
+      'linear-gradient(112deg, rgba(255,255,255,0.88) 0%, rgba(240,249,255,0.84) 52%, rgba(238,242,255,0.78) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(14,165,233,0.22), rgba(99,102,241,0.12) 55%, transparent 72%)',
+    tick: 'rgba(2, 132, 199, 0.42)',
   },
   ai_tutor: {
-    border: 'rgba(139, 92, 246, 0.38)',
-    labelText: 'text-violet-700 dark:text-violet-400',
-    accentGradient: 'from-violet-400 via-fuchsia-300 to-cyan-300',
+    border: 'rgba(109, 40, 217, 0.25)',
+    labelText: 'text-indigo-700 dark:text-violet-400',
+    accentGradient: 'from-indigo-600 via-violet-600 to-sky-600 dark:from-violet-400 dark:via-fuchsia-300 dark:to-cyan-300',
     darkBg:
       'linear-gradient(112deg, rgba(139,92,246,0.18) 0%, rgba(34,211,238,0.08) 52%, rgba(12,19,36,0.72) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(237,233,254,0.82) 0%, rgba(238,242,255,0.7) 52%, rgba(255,255,255,0.92) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(139,92,246,0.36), rgba(34,211,238,0.14) 55%, transparent 72%)',
-    tick: 'rgba(139, 92, 246, 0.5)',
+      'linear-gradient(112deg, rgba(255,255,255,0.88) 0%, rgba(238,242,255,0.82) 52%, rgba(240,249,255,0.78) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(99,102,241,0.24), rgba(14,165,233,0.12) 55%, transparent 72%)',
+    tick: 'rgba(109, 40, 217, 0.42)',
   },
   routine: {
-    border: 'rgba(52, 211, 153, 0.36)',
+    border: 'rgba(5, 150, 105, 0.25)',
     labelText: 'text-emerald-700 dark:text-emerald-400',
-    accentGradient: 'from-emerald-400 via-teal-300 to-cyan-300',
+    accentGradient: 'from-emerald-600 via-teal-600 to-sky-600 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-300',
     darkBg:
       'linear-gradient(112deg, rgba(16,185,129,0.16) 0%, rgba(34,211,238,0.08) 50%, rgba(12,19,36,0.72) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(209,250,229,0.78) 0%, rgba(204,251,241,0.68) 52%, rgba(255,255,255,0.92) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(52,211,153,0.32), rgba(34,211,238,0.12) 55%, transparent 72%)',
-    tick: 'rgba(52, 211, 153, 0.5)',
+      'linear-gradient(112deg, rgba(255,255,255,0.88) 0%, rgba(236,253,245,0.82) 52%, rgba(240,253,250,0.8) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(16,185,129,0.22), rgba(14,165,233,0.11) 55%, transparent 72%)',
+    tick: 'rgba(5, 150, 105, 0.42)',
   },
   simulation_lab: {
-    border: 'rgba(99, 102, 241, 0.38)',
-    labelText: 'text-cyan-700 dark:text-cyan-300',
-    accentGradient: 'from-cyan-300 via-indigo-400 to-violet-400',
+    border: 'rgba(79, 70, 229, 0.26)',
+    labelText: 'text-indigo-700 dark:text-cyan-300',
+    accentGradient: 'from-sky-600 via-indigo-600 to-violet-600 dark:from-cyan-300 dark:via-indigo-400 dark:to-violet-400',
     darkBg:
       'linear-gradient(112deg, rgba(34,211,238,0.16) 0%, rgba(139,92,246,0.18) 52%, rgba(12,19,36,0.76) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(207,250,254,0.76) 0%, rgba(237,233,254,0.76) 52%, rgba(255,255,255,0.92) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(34,211,238,0.3), rgba(139,92,246,0.22) 55%, transparent 72%)',
-    tick: 'rgba(139, 92, 246, 0.5)',
+      'linear-gradient(112deg, rgba(255,255,255,0.88) 0%, rgba(240,249,255,0.82) 52%, rgba(238,242,255,0.82) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(14,165,233,0.20), rgba(99,102,241,0.18) 55%, transparent 72%)',
+    tick: 'rgba(79, 70, 229, 0.42)',
   },
   settings: {
-    border: 'rgba(148, 163, 184, 0.36)',
+    border: 'rgba(100, 116, 139, 0.24)',
     labelText: 'text-slate-600 dark:text-slate-300',
-    accentGradient: 'from-slate-500 via-slate-400 to-cyan-400 dark:from-slate-200 dark:via-slate-300 dark:to-cyan-300',
+    accentGradient: 'from-slate-700 via-indigo-600 to-sky-600 dark:from-slate-200 dark:via-slate-300 dark:to-cyan-300',
     darkBg:
       'linear-gradient(112deg, rgba(100,116,139,0.2) 0%, rgba(51,65,85,0.16) 52%, rgba(12,19,36,0.74) 100%)',
     lightBg:
-      'linear-gradient(112deg, rgba(226,232,240,0.76) 0%, rgba(241,245,249,0.76) 52%, rgba(255,255,255,0.92) 100%)',
-    glow: 'radial-gradient(circle at 50% 50%, rgba(148,163,184,0.28), rgba(34,211,238,0.1) 55%, transparent 72%)',
-    tick: 'rgba(148, 163, 184, 0.55)',
+      'linear-gradient(112deg, rgba(255,255,255,0.90) 0%, rgba(248,250,252,0.84) 52%, rgba(241,245,249,0.82) 100%)',
+    glow: 'radial-gradient(circle at 50% 50%, rgba(99,102,241,0.14), rgba(14,165,233,0.10) 55%, transparent 72%)',
+    tick: 'rgba(100, 116, 139, 0.42)',
   },
 };
 

@@ -299,33 +299,33 @@ export function DashboardPage({
   const roleTheme =
     member.role === 'teacher'
       ? {
-          dotColor: '#A78BFA',
-          chipBg: 'rgba(139, 92, 246, 0.16)',
-          chipBorder: 'rgba(167, 139, 250, 0.4)',
-          glowRadial: 'radial-gradient(circle at 50% 50%, rgba(139,92,246,0.34), rgba(34,211,238,0.12) 55%, transparent 72%)',
-          accentGradient: 'from-violet-400 via-fuchsia-300 to-cyan-300',
+          dotColor: '#7C3AED',
+          chipBg: 'rgba(109, 40, 217, 0.11)',
+          chipBorder: 'rgba(124, 58, 237, 0.34)',
+          glowRadial: 'radial-gradient(circle at 50% 50%, rgba(99,102,241,0.22), rgba(14,165,233,0.12) 55%, transparent 72%)',
+          accentGradient: 'from-indigo-600 via-violet-600 to-sky-600 dark:from-violet-400 dark:via-fuchsia-300 dark:to-cyan-300',
           figCaption: `fig. 01 · section cluster · ${members.length} enrolled`,
           description:
             'Direct official announcements, review CR routine proposals, and track comprehension across your section.',
         }
       : member.role === 'monitor'
         ? {
-            dotColor: '#22D3EE',
-            chipBg: 'rgba(34, 211, 238, 0.15)',
-            chipBorder: 'rgba(34, 211, 238, 0.42)',
-            glowRadial: 'radial-gradient(circle at 50% 50%, rgba(34,211,238,0.32), rgba(255,106,43,0.14) 55%, transparent 72%)',
-            accentGradient: 'from-cyan-300 via-sky-300 to-orange-300',
+            dotColor: '#0284C7',
+            chipBg: 'rgba(2, 132, 199, 0.11)',
+            chipBorder: 'rgba(2, 132, 199, 0.34)',
+            glowRadial: 'radial-gradient(circle at 50% 50%, rgba(14,165,233,0.22), rgba(234,88,12,0.10) 55%, transparent 72%)',
+            accentGradient: 'from-sky-600 via-cyan-600 to-orange-600 dark:from-cyan-300 dark:via-sky-300 dark:to-orange-300',
             figCaption: `fig. 01 · broadcast relay · ${pendingRoutines.length} pending`,
             description: classroom.cr_needs_approval
               ? `Coordinate schedules and urgent broadcasts for ${classroom.course_code}. Routine edits queue for teacher sign-off.`
               : `Coordinate schedules and urgent broadcasts for ${classroom.course_code}. Routine edits publish directly.`,
           }
         : {
-            dotColor: '#34D399',
-            chipBg: 'rgba(52, 211, 153, 0.15)',
-            chipBorder: 'rgba(52, 211, 153, 0.42)',
-            glowRadial: 'radial-gradient(circle at 50% 50%, rgba(52,211,153,0.32), rgba(34,211,238,0.14) 55%, transparent 72%)',
-            accentGradient: 'from-emerald-300 via-cyan-300 to-violet-300',
+            dotColor: '#059669',
+            chipBg: 'rgba(5, 150, 105, 0.11)',
+            chipBorder: 'rgba(5, 150, 105, 0.34)',
+            glowRadial: 'radial-gradient(circle at 50% 50%, rgba(16,185,129,0.22), rgba(14,165,233,0.12) 55%, transparent 72%)',
+            accentGradient: 'from-emerald-600 via-teal-600 to-indigo-600 dark:from-emerald-300 dark:via-cyan-300 dark:to-violet-300',
             figCaption: `fig. 01 · attendance standing · ${projectedPct.toFixed(0)}%`,
             description:
               'Stay synced with live classes, track deadlines, and protect your 80% attendance safety buffer.',
@@ -392,7 +392,7 @@ export function DashboardPage({
             background:
               theme === 'dark'
                 ? 'linear-gradient(108deg, rgba(7,11,20,0.92) 0%, rgba(12,19,36,0.78) 54%, rgba(12,19,36,0.52) 100%)'
-                : 'linear-gradient(108deg, rgba(255,255,255,0.92) 0%, rgba(246,247,251,0.82) 58%, rgba(246,247,251,0.62) 100%)',
+                : 'linear-gradient(108deg, rgba(255,255,255,0.92) 0%, rgba(248,250,255,0.82) 54%, rgba(240,245,255,0.68) 100%)',
           }}
         />
         <div

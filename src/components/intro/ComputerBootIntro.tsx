@@ -62,6 +62,7 @@ export function ComputerBootIntro() {
     playIntroPreference,
     uiSoundsEnabled,
     showBandi,
+    theme,
     introReplayNonce,
   } = usePreferences();
 
@@ -256,6 +257,8 @@ export function ComputerBootIntro() {
 
   if (!active) return null;
 
+  const isDark = theme === 'dark';
+
   // === REDUCED MOTION MODE (simple logo + loading 00% + 400ms fade) ===
   if (capabilities.prefersReducedMotion) {
     const pctStr = String(Math.round(progress)).padStart(2, '0');
@@ -268,26 +271,38 @@ export function ComputerBootIntro() {
           opacity: reducedFading ? 0 : 1,
           transition: 'opacity 400ms ease',
         }}
-        className="pointer-events-none fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#070B14] px-6 text-[#F4F7FC]"
+        className={`pointer-events-none fixed inset-0 z-[10000] flex flex-col items-center justify-center px-6 ${
+          isDark
+            ? 'bg-[#070B14] text-[#F4F7FC]'
+            : 'bg-gradient-to-br from-[#F4F6FB] via-[#FFFFFF] to-[#EEF2FA] text-[#0F172A]'
+        }`}
       >
         <div className="flex flex-col items-center gap-4 text-center">
           <svg viewBox="0 0 64 64" className="h-14 w-14" fill="none" aria-hidden="true">
             <polygon
               points="32,6 54,19 54,45 32,58 10,45 10,19"
-              fill="rgba(139,92,246,0.18)"
-              stroke="#8B5CF6"
+              fill={isDark ? 'rgba(139,92,246,0.18)' : 'rgba(79,70,229,0.10)'}
+              stroke={isDark ? '#8B5CF6' : '#4F46E5'}
               strokeWidth="2.5"
             />
-            <circle cx="32" cy="32" r="6" fill="#FF6A2B" />
+            <circle cx="32" cy="32" r="6" fill={isDark ? '#FF6A2B' : '#0284C7'} />
           </svg>
-          <p className="font-display text-2xl font-bold tracking-tight text-white">Academic Hub</p>
-          <p className="font-mono text-sm text-cyan-300 tabular-nums">loading {pctStr}%</p>
+          <p className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            Academic Hub
+          </p>
+          <p className={`font-mono text-sm tabular-nums ${isDark ? 'text-cyan-300' : 'text-indigo-600'}`}>
+            loading {pctStr}%
+          </p>
         </div>
 
         <button
           type="button"
           onClick={finishIntro}
-          className="pointer-events-auto fixed bottom-6 right-5 inline-flex min-h-[44px] min-w-[88px] items-center justify-center rounded-full border border-white/20 bg-[#0C1324]/90 px-5 text-xs font-semibold tracking-wider text-white uppercase hover:border-cyan-400/60"
+          className={`pointer-events-auto fixed bottom-6 right-5 inline-flex min-h-[44px] min-w-[88px] items-center justify-center rounded-full border px-5 text-xs font-semibold tracking-wider uppercase backdrop-blur-md ${
+            isDark
+              ? 'border-white/20 bg-[#0C1324]/90 text-white hover:border-cyan-400/60'
+              : 'border-slate-200/90 bg-white/85 text-slate-900 shadow-lg hover:border-indigo-400/60'
+          }`}
         >
           Skip
         </button>
@@ -316,8 +331,13 @@ export function ComputerBootIntro() {
                   : undefined,
             }}
           >
-            <Suspense fallback={<div className="h-full w-full bg-[#070B14]" />}>
+            <Suspense
+              fallback={
+                <div className={`h-full w-full ${isDark ? 'bg-[#070B14]' : 'bg-[#EEF2FA]'}`} />
+              }
+            >
               <ComputerBootIntro3D
+                theme={theme}
                 progressRef={progressRef}
                 elapsedRef={elapsedRef}
                 onSceneReady={handle3DReady}
@@ -344,11 +364,11 @@ export function ComputerBootIntro() {
               </motion.div>
             )}
 
-            {/* 0.0-0.45s quick smooth fade-in from black */}
+            {/* 0.0-0.45s quick smooth fade-in */}
             {phaseOverlay.fadeIn > 0.01 && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[#070B14]"
+                className={`pointer-events-none absolute inset-0 ${isDark ? 'bg-[#070B14]' : 'bg-[#F4F6FB]'}`}
                 style={{ opacity: phaseOverlay.fadeIn }}
               />
             )}
@@ -360,8 +380,9 @@ export function ComputerBootIntro() {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   opacity: phaseOverlay.flash,
-                  background:
-                    'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.82), rgba(34,211,238,0.42) 45%, rgba(139,92,246,0.25) 100%)',
+                  background: isDark
+                    ? 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.82), rgba(34,211,238,0.42) 45%, rgba(139,92,246,0.25) 100%)'
+                    : 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.96), rgba(224,242,254,0.68) 48%, rgba(238,242,255,0.52) 100%)',
                 }}
               />
             )}
@@ -369,6 +390,7 @@ export function ComputerBootIntro() {
         </FallbackIntroBoundary>
       ) : (
         <ComputerBootIntro2D
+          theme={theme}
           progress={progress}
           showBandiPeek={showBandi}
           onScreenPowerOn={handleScreenPowerOn}
@@ -380,10 +402,16 @@ export function ComputerBootIntro() {
       <button
         type="button"
         onClick={finishIntro}
-        className="pointer-events-auto btn-tactile fixed bottom-6 right-5 z-20 inline-flex min-h-[44px] min-w-[92px] items-center justify-center gap-2 rounded-full border border-white/20 bg-[#0C1324]/85 px-5 text-xs font-semibold tracking-wider text-[#F4F7FC] uppercase shadow-xl backdrop-blur-md transition-colors hover:border-cyan-400/60 hover:bg-[#14203C] sm:bottom-8 sm:right-8"
+        className={`pointer-events-auto btn-tactile fixed bottom-6 right-5 z-20 inline-flex min-h-[44px] min-w-[92px] items-center justify-center gap-2 rounded-full border px-5 text-xs font-semibold tracking-wider uppercase shadow-xl backdrop-blur-xl transition-colors sm:bottom-8 sm:right-8 ${
+          isDark
+            ? 'border-white/20 bg-[#0C1324]/85 text-[#F4F7FC] hover:border-cyan-400/60 hover:bg-[#14203C]'
+            : 'border-white/90 bg-white/80 text-slate-900 shadow-[0_10px_28px_-10px_rgba(15,23,42,0.18)] hover:border-indigo-400/60 hover:bg-white'
+        }`}
       >
         <span>Skip</span>
-        <span className="hidden font-mono text-[10px] text-slate-400 sm:inline">ESC</span>
+        <span className={`hidden font-mono text-[10px] sm:inline ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+          ESC
+        </span>
       </button>
     </div>
   );

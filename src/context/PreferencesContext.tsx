@@ -44,7 +44,7 @@ interface PreferencesContextValue {
   toggleWindowAnimations: () => void;
 }
 
-const THEME_STORAGE_KEY = 'mah_theme_v1';
+const THEME_STORAGE_KEY = 'mah_theme_v2';
 const EFFECTS_3D_STORAGE_KEY = 'mah_3d_effects_v1';
 const LOW_DATA_STORAGE_KEY = 'mah_low_data_v1';
 const REDUCED_MOTION_STORAGE_KEY = 'mah_reduced_motion_v1';
@@ -127,9 +127,13 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
   );
 
   const [theme, setThemeState] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return 'dark';
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return stored === 'light' || stored === 'dark' ? stored : 'dark';
+    if (typeof window === 'undefined') return 'light';
+    try {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return stored === 'light' || stored === 'dark' ? stored : 'light';
+    } catch {
+      return 'light';
+    }
   });
 
   const [isLowDataOverride, setLowDataOverrideState] = useState<boolean>(() => {
@@ -194,11 +198,15 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     } else {
       root.classList.remove('dark');
     }
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage access restrictions
+    }
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#070B14' : '#F6F7FB');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#070B14' : '#F4F6FB');
     }
   }, [theme]);
 

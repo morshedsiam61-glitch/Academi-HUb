@@ -224,7 +224,7 @@ export function AppShell({
   return (
     <div className="flex min-h-screen overflow-x-clip bg-transparent text-[var(--text-primary)]">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden h-screen sticky top-0 w-[268px] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 backdrop-blur-md md:flex">
+      <aside className="hidden h-screen sticky top-0 w-[268px] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl shadow-[inset_-1px_0_0_rgba(255,255,255,0.85),8px_0_32px_-20px_rgba(15,23,42,0.08)] dark:shadow-none md:flex">
         {/* Brand Wordmark & Role Indicator */}
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-5">
           <button
@@ -544,7 +544,7 @@ export function AppShell({
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Utility Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/88 px-3 backdrop-blur-md sm:gap-3 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] px-3 backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.85)_inset,0_6px_20px_-14px_rgba(15,23,42,0.10)] dark:shadow-none sm:gap-3 sm:px-6">
           {/* Mobile Class Switcher Trigger + Search with Ctrl/Cmd+K hint */}
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
@@ -1024,7 +1024,7 @@ export function AppShell({
       {/* Mobile Bottom Tab Bar (< md, 5 items with sliding pill & More sheet) */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 flex h-[62px] items-center justify-around border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-1.5 backdrop-blur-md md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 flex h-[62px] items-center justify-around border-t border-[var(--border-subtle)] bg-[var(--bg-glass-solid)] px-1.5 backdrop-blur-xl shadow-[0_-8px_28px_-14px_rgba(15,23,42,0.12)] dark:shadow-none md:hidden"
       >
         {mobileCoreItems.map((item) => {
           const Icon = item.icon;

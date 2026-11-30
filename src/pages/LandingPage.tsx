@@ -184,11 +184,11 @@ export function LandingPage() {
       {/* Measured Scrim for WCAG AA Contrast Over 3D Scene */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-[var(--bg-canvas)]/70 via-[var(--bg-canvas)]/55 to-[var(--bg-canvas)]/92"
+        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-[var(--bg-canvas)]/76 via-[var(--bg-canvas)]/58 to-[var(--bg-canvas)]/92"
       />
 
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/88">
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_8px_24px_-16px_rgba(15,23,42,0.12)] dark:shadow-none">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:gap-8 sm:px-6 lg:px-8">
           <a
             href="#hero"
