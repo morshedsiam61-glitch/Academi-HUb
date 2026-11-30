@@ -1,0 +1,492 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth native scroll when Lenis is inactive; Lenis toggles html.lenis */
+  html:not(.lenis):not(.reduced-motion) {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible high-visibility focus rings */
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Hide default desktop pointer everywhere while custom cursor is actively visible
+   (CustomCursor automatically removes .has-custom-cursor over text inputs, on touch, or on mouseleave) */
+@media (pointer: fine) and (hover: hover) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7.6vw, 7.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.8vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+/* Subtle horizontal scrollbar hiding for compact mobile tab strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Frosted Glass System (top-left light-catch gradient border + inner glow)
+   ========================================================================== */
+.glass-panel {
+  position: relative;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card), var(--glass-inner-glow);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  transition:
+    border-color var(--duration-base) var(--ease-expo),
+    box-shadow var(--duration-base) var(--ease-expo),
+    background-color var(--duration-base) var(--ease-expo);
+}
+
+/* Cap simultaneous backdrop-filter blur on mobile viewports for smooth 30fps+ scrolling */
+@media (max-width: 767px) {
+  .glass-panel {
+    background: var(--bg-glass-solid);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-border-grad);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Solid translucent panel for overlays directly over WebGL canvases (zero backdrop-filter stall) */
+.canvas-overlay-card {
+  position: relative;
+  background: var(--bg-glass-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* Role glow helpers (ambient glow rather than flat heavy fill) */
+.glow-role-teacher {
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.25), 0 14px 36px -14px var(--role-teacher-glow);
+}
+.glow-role-cr {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 14px 36px -14px var(--role-cr-glow);
+}
+.glow-role-student {
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25), 0 14px 36px -14px var(--role-student-glow);
+}
+
+/* Primary luminous gradient button with tactile press-in & sheen sweep */
+.primary-gradient-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-from) 0%, var(--primary-to) 100%);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    var(--shadow-glow-violet);
+  transition:
+    transform var(--duration-fast) var(--ease-expo),
+    box-shadow var(--duration-base) var(--ease-expo),
+    filter var(--duration-fast) var(--ease-expo);
+}
+
+.primary-gradient-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-115%);
+  transition: transform 620ms var(--ease-expo);
+  pointer-events: none;
+}
+
+.primary-gradient-btn:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 18px 44px -10px rgba(139, 92, 246, 0.52);
+}
+
+.primary-gradient-btn:hover::after {
+  transform: translateX(115%);
+}
+
+.primary-gradient-btn:active {
+  transform: scale(0.975);
+}
+
+.btn-tactile {
+  transition:
+    transform var(--duration-fast) var(--ease-expo),
+    border-color var(--duration-fast) var(--ease-expo),
+    background-color var(--duration-fast) var(--ease-expo),
+    box-shadow var(--duration-base) var(--ease-expo);
+}
+
+.btn-tactile:active {
+  transform: scale(0.975);
+}
+
+/* ==========================================================================
+   Slow Animated Aurora Mesh Backdrop & Subtle Film-Grain Overlay
+   ========================================================================== */
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.09);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(4%, 2%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(0.96);
+  }
+}
+
+@keyframes aurora-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0%, 3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -4%, 0) scale(1.08);
+  }
+}
+
+.aurora-orb-1 {
+  background: radial-gradient(circle at center, var(--aurora-1) 0%, transparent 66%);
+  animation: aurora-drift-a 26s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  background: radial-gradient(circle at center, var(--aurora-2) 0%, transparent 68%);
+  animation: aurora-drift-b 32s ease-in-out infinite;
+}
+
+.aurora-orb-3 {
+  background: radial-gradient(circle at center, var(--aurora-3) 0%, transparent 70%);
+  animation: aurora-drift-c 38s ease-in-out infinite;
+}
+
+/* Backwards-compatible static aurora class used inside individual containers */
+.aurora-backdrop {
+  background-image:
+    radial-gradient(62% 48% at 16% 10%, var(--aurora-1), transparent 66%),
+    radial-gradient(52% 42% at 86% 18%, var(--aurora-2), transparent 66%),
+    radial-gradient(56% 46% at 54% 94%, var(--aurora-3), transparent 72%);
+}
+
+/* Subtle 3-4% analog film grain across the viewport */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   Floating World Animations (2D/Low-Data sprites, planes & light rays)
+   ========================================================================== */
+@keyframes fw-bob-near {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(3deg);
+  }
+}
+
+@keyframes fw-bob-mid {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(5px, -10px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes fw-bob-far {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-4px, -7px, 0);
+  }
+}
+
+@keyframes fw-plane-glide {
+  0% {
+    transform: translate3d(-16vw, 18vh, 0) rotate(-14deg) scale(0.92);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(114vw, -22vh, 0) rotate(-8deg) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes light-ray-sway {
+  0%,
+  100% {
+    transform: rotate(-18deg) translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: rotate(-14deg) translate3d(2%, 1%, 0);
+    opacity: 0.85;
+  }
+}
+
+.fw-bob-near {
+  animation: fw-bob-near var(--fw-dur, 7s) ease-in-out var(--fw-delay, 0s) infinite;
+}
+
+.fw-bob-mid {
+  animation: fw-bob-mid var(--fw-dur, 10s) ease-in-out var(--fw-delay, 0s) infinite;
+}
+
+.fw-bob-far {
+  animation: fw-bob-far var(--fw-dur, 14s) ease-in-out var(--fw-delay, 0s) infinite;
+}
+
+.fw-plane-glide {
+  animation: fw-plane-glide 19s cubic-bezier(0.37, 0, 0.63, 1) 2.5s infinite;
+}
+
+.light-ray-beam {
+  animation: light-ray-sway 18s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Window-Open Navigation Transition: Background Zoom & Staggered Card Reveal
+   ========================================================================== */
+.window-bg-reactive {
+  transition:
+    transform 420ms var(--ease-expo),
+    filter 420ms var(--ease-expo);
+}
+
+html[data-window-transition="active"] .window-bg-reactive {
+  will-change: transform, filter;
+  transform: scale(1.03);
+  filter: blur(2.5px);
+}
+
+@keyframes window-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.window-content-stagger > * > * {
+  animation: window-card-enter 380ms var(--ease-expo) both;
+}
+
+.window-content-stagger > * > *:nth-child(1) { animation-delay: 40ms; }
+.window-content-stagger > * > *:nth-child(2) { animation-delay: 85ms; }
+.window-content-stagger > * > *:nth-child(3) { animation-delay: 130ms; }
+.window-content-stagger > * > *:nth-child(4) { animation-delay: 175ms; }
+.window-content-stagger > * > *:nth-child(5) { animation-delay: 220ms; }
+.window-content-stagger > * > *:nth-child(6) { animation-delay: 265ms; }
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-muted) 25%,
+    var(--border-subtle) 50%,
+    var(--bg-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .window-bg-reactive {
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .window-content-stagger > * > *,
+  .skeleton-shimmer,
+  .aurora-orb-1,
+  .aurora-orb-2,
+  .aurora-orb-3,
+  .fw-bob-near,
+  .fw-bob-mid,
+  .fw-bob-far,
+  .fw-plane-glide,
+  .light-ray-beam {
+    animation: none;
+  }
+}
+
+html.reduced-motion {
+  scroll-behavior: auto;
+}
+
+html.reduced-motion .window-bg-reactive {
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+html.reduced-motion .window-content-stagger > * > *,
+html.reduced-motion .skeleton-shimmer,
+html.reduced-motion .aurora-orb-1,
+html.reduced-motion .aurora-orb-2,
+html.reduced-motion .aurora-orb-3,
+html.reduced-motion .fw-bob-near,
+html.reduced-motion .fw-bob-mid,
+html.reduced-motion .fw-bob-far,
+html.reduced-motion .fw-plane-glide,
+html.reduced-motion .light-ray-beam {
+  animation: none;
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

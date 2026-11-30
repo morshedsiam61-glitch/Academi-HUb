@@ -1,0 +1,6 @@
+{
+  "name": "Multi-Classroom Academic Hub",
+  "description": "Isolated section-based academic classroom hub with role-enforced Supabase RLS, notices with read receipts, weekly routines with approval queues, and a 3D interactive visual experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
